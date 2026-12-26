@@ -127,17 +127,7 @@ func (r *userRepository) GetList(ctx context.Context, req *user.GetListRequest) 
 		return nil, 0, err
 	}
 
-	skip := int(req.GetSkip())
-	if skip < 0 {
-		skip = 0
-	}
-	take := int(req.GetTake())
-	if take <= 0 {
-		take = defaultTake
-	}
-	if take > maxTake {
-		take = maxTake
-	}
+	skip, take := pageBounds(req.GetSkip(), req.GetTake())
 
 	base := func(q *gorm.DB) *gorm.DB {
 		if search := strings.TrimSpace(req.GetSearch()); search != "" {

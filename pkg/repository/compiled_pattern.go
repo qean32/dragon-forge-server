@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"log/slog"
 
 	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -23,37 +22,14 @@ type ComplitedRepository interface {
 }
 
 type complitedRepository struct {
-	db  *gorm.DB
-	log *slog.Logger
+	db *gorm.DB
 }
 
-type ComplitedRepositoryOption func(*complitedRepository)
-
-func WithComplitedLogger(l *slog.Logger) ComplitedRepositoryOption {
-	return func(r *complitedRepository) {
-		if l != nil {
-			r.log = l
-		}
-	}
-}
-
-func NewComplitedRepository(db *gorm.DB, opts ...ComplitedRepositoryOption) ComplitedRepository {
-	r := &complitedRepository{
-		db:  db,
-		log: slog.Default(),
-	}
-	for _, opt := range opts {
-		opt(r)
-	}
-	return r
+func NewComplitedRepository(db *gorm.DB) ComplitedRepository {
+	return &complitedRepository{db: db}
 }
 
 var _ ComplitedRepository = (*complitedRepository)(nil)
-
-const (
-	defaultComplitedTake = 20
-	maxComplitedTake     = 100
-)
 
 func (r *complitedRepository) Create(ctx context.Context, req *complited.CreateRequest) (*complited.ComplitedAttributePattern, error) {
 	if req == nil {
@@ -116,17 +92,7 @@ func (r *complitedRepository) GetList(ctx context.Context, req *complited.GetLis
 		return nil, ErrReqNil
 	}
 
-	skip := int(req.GetSkip())
-	if skip < 0 {
-		skip = 0
-	}
-	take := int(req.GetTake())
-	if take <= 0 {
-		take = defaultComplitedTake
-	}
-	if take > maxComplitedTake {
-		take = maxComplitedTake
-	}
+	skip, take := pageBounds(req.GetSkip(), req.GetTake())
 
 	applyFilters := func(q *gorm.DB) *gorm.DB {
 		if req.AttributePatternId != nil {

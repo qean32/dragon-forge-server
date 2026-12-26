@@ -3,8 +3,8 @@ package repository
 import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"dfforge/gen/api/card"
-	"dfforge/pkg/model"
+	"dragonforge/gen/api/card"
+	"dragonforge/pkg/model"
 )
 
 const maxRelatedDepth = 1

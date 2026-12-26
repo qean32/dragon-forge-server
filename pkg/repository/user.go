@@ -7,8 +7,8 @@ import (
 
 	"gorm.io/gorm"
 
-	user "dfforge/gen/api/user"
-	"dfforge/pkg/model"
+	user "dragonforge/gen/api/user"
+	"dragonforge/pkg/model"
 )
 
 type UserRepository interface {

@@ -9,9 +9,9 @@ import (
 	"google.golang.org/protobuf/types/known/emptypb"
 	"gorm.io/gorm"
 
-	"dfforge/gen/api/card"
-	authpkg "dfforge/pkg/auth"
-	"dfforge/pkg/model"
+	"dragonforge/gen/api/card"
+	authpkg "dragonforge/pkg/auth"
+	"dragonforge/pkg/model"
 )
 
 type CardRepository interface {

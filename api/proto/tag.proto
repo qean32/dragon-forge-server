@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package tag;
 
-option go_package = "dfforge/gen/api/tag;tag";
+option go_package = "dragonforge/gen/api/tag;tag";
 
 import "google/protobuf/empty.proto";
 

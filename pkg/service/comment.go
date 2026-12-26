@@ -7,8 +7,8 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/emptypb"
 
-	comment "dfforge/gen/api/comment"
-	"dfforge/pkg/repository"
+	comment "dragonforge/gen/api/comment"
+	"dragonforge/pkg/repository"
 )
 
 type CommentServer struct {

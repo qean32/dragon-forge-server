@@ -7,8 +7,8 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/emptypb"
 
-	tag "dfforge/gen/api/tag"
-	"dfforge/pkg/repository"
+	tag "dragonforge/gen/api/tag"
+	"dragonforge/pkg/repository"
 )
 
 type TagServer struct {

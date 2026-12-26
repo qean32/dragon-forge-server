@@ -9,8 +9,8 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 	"gorm.io/gorm"
 
-	complited "dfforge/gen/api/complited"
-	"dfforge/pkg/model"
+	complited "dragonforge/gen/api/complited"
+	"dragonforge/pkg/model"
 )
 
 type ComplitedRepository interface {

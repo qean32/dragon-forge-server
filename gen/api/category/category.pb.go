@@ -7,7 +7,7 @@
 package category
 
 import (
-	attribute "dfforge/gen/api/attribute"
+	attribute "dragonforge/gen/api/attribute"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
@@ -675,7 +675,7 @@ const file_category_proto_rawDesc = "" +
 	"\tCreateSub\x12\x1a.category.CreateSubRequest\x1a\x15.category.SubCategory\x12>\n" +
 	"\tUpdateSub\x12\x1a.category.UpdateSubRequest\x1a\x15.category.SubCategory\x128\n" +
 	"\x06GetSub\x12\x17.category.GetSubRequest\x1a\x15.category.SubCategory\x12?\n" +
-	"\tDeleteSub\x12\x1a.category.DeleteSubRequest\x1a\x16.google.protobuf.EmptyB#Z!dfforge/gen/api/category;categoryb\x06proto3"
+	"\tDeleteSub\x12\x1a.category.DeleteSubRequest\x1a\x16.google.protobuf.EmptyB'Z%dragonforge/gen/api/category;categoryb\x06proto3"
 
 var (
 	file_category_proto_rawDescOnce sync.Once

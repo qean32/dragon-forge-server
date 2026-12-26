@@ -11,7 +11,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"dfforge/pkg/model"
+	"dragonforge/pkg/model"
 )
 
 type DBConfig struct {
@@ -26,7 +26,7 @@ type DBConfig struct {
 
 func defaultDBConfig() DBConfig {
 	return DBConfig{
-		Path:            "dfforge.db",
+		Path:            "dragonforge.db",
 		TimeZone:        "Europe/Samara",
 		MaxOpenConns:    1,
 		MaxIdleConns:    1,

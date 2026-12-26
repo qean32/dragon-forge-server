@@ -7,8 +7,8 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/emptypb"
 
-	category "dfforge/gen/api/category"
-	"dfforge/pkg/repository"
+	category "dragonforge/gen/api/category"
+	"dragonforge/pkg/repository"
 )
 
 type CategoryServer struct {

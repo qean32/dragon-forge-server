@@ -7,8 +7,8 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/emptypb"
 
-	"dfforge/gen/api/card"
-	"dfforge/pkg/repository"
+	"dragonforge/gen/api/card"
+	"dragonforge/pkg/repository"
 )
 
 type CardServer struct {

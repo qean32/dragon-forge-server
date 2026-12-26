@@ -3,8 +3,8 @@ package repository
 import (
 	"context"
 
-	"dfforge/gen/api/card"
-	"dfforge/gen/api/file"
+	"dragonforge/gen/api/card"
+	"dragonforge/gen/api/file"
 )
 
 type FileStorage interface {

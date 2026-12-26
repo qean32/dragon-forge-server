@@ -7,8 +7,8 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/emptypb"
 
-	complited "dfforge/gen/api/complited"
-	"dfforge/pkg/repository"
+	complited "dragonforge/gen/api/complited"
+	"dragonforge/pkg/repository"
 )
 
 type ComplitedServer struct {

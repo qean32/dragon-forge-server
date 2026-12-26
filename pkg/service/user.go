@@ -8,10 +8,10 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	user "dfforge/gen/api/user"
-	authpkg "dfforge/pkg/auth"
-	"dfforge/pkg/model"
-	"dfforge/pkg/repository"
+	user "dragonforge/gen/api/user"
+	authpkg "dragonforge/pkg/auth"
+	"dragonforge/pkg/model"
+	"dragonforge/pkg/repository"
 )
 
 const maxNameLen = 255

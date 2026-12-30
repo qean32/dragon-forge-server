@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package dialogue;
+option go_package = "dragonforge/gen/api/dialogue;dialogue";
+
+import "google/protobuf/empty.proto";
+
+service DialogueService {
+  rpc Create(Details) returns (Dialogue);
+  rpc Get(GetRequest) returns (Dialogue);
+  rpc GetList(GetListRequest) returns (GetListResponse);
+  rpc Update(UpdateRequest) returns (Dialogue);
+  rpc Delete(Version) returns (google.protobuf.Empty);
+
+  rpc CreateNode(CreateNodeRequest) returns (Dialogue);
+  rpc GetNode(Item) returns (Node);
+  rpc UpdateNode(UpdateNodeRequest) returns (Dialogue);
+  rpc MoveNode(MoveNodeRequest) returns (Dialogue);
+  rpc DeleteNode(DeleteItemRequest) returns (Dialogue);
+
+  rpc CreateEdge(EdgeRequest) returns (Dialogue);
+  rpc GetEdge(Item) returns (Edge);
+  rpc UpdateEdge(EdgeRequest) returns (Dialogue);
+  rpc DeleteEdge(DeleteItemRequest) returns (Dialogue);
+}
+
+enum Speaker {
+  SPEAKER_UNSPECIFIED = 0;
+  SPEAKER_HERO = 1;
+  SPEAKER_NPC = 2;
+}
+
+enum NodeKind {
+  NODE_KIND_UNSPECIFIED = 0;
+  NODE_KIND_LINE = 1;
+  NODE_KIND_TERMINAL = 2;
+}
+
+message Details {
+  string title = 1;
+  string description = 2;
+  string context = 3;
+}
+
+message Dialogue {
+  int32 id = 1;
+  int32 revision = 2;
+  Details details = 3;
+  int32 start_id = 4;
+  repeated Node nodes = 5;
+}
+
+message Node {
+  int32 id = 1;
+  Speaker speaker = 2;
+  string text = 3;
+  NodeKind kind = 4;
+  string outcome = 5;
+  double x = 6;
+  double y = 7;
+  // Full ordered set of outgoing choices. New choices have id = 0.
+  repeated Edge choices = 8;
+}
+
+message Edge {
+  int32 id = 1;
+  int32 source_id = 2;
+  int32 target_id = 3;
+  string label = 4;
+}
+
+message GetRequest { int32 id = 1; }
+message GetListRequest { int32 skip = 1; int32 take = 2; string search = 3; }
+message GetListResponse { repeated Dialogue data = 1; int32 total = 2; }
+message Version { int32 id = 1; int32 revision = 2; }
+message Item { int32 dialogue_id = 1; int32 id = 2; }
+message UpdateRequest { Version version = 1; Details details = 2; }
+message DeleteItemRequest { Version version = 1; int32 id = 2; }
+
+message CreateNodeRequest {
+  Version version = 1;
+  Node node = 2;
+  // Optionally create an incoming choice in the same transaction.
+  int32 parent_id = 3;
+  string label = 4;
+  bool start = 5;
+}
+
+message UpdateNodeRequest { Version version = 1; Node node = 2; bool start = 3; }
+message MoveNodeRequest { Version version = 1; int32 id = 2; double x = 3; double y = 4; }
+message EdgeRequest { Version version = 1; Edge edge = 2; }

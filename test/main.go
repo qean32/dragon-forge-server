@@ -3,12 +3,11 @@ package main
 import (
 	"fmt"
 	"log"
+	"time"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 )
-
-import "time"
 
 type IdType struct {
 	Id int `json:"id" gorm:"primaryKey;autoIncrement"`

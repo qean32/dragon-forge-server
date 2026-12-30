@@ -10,13 +10,13 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
-	"dfforge/gen/api/attribute"
-	authpb "dfforge/gen/api/auth"
-	"dfforge/gen/api/card"
-	"dfforge/gen/api/category"
-	"dfforge/gen/api/complited"
-	"dfforge/gen/api/tag"
-	"dfforge/gen/api/user"
+	"dragonforge/gen/api/attribute"
+	authpb "dragonforge/gen/api/auth"
+	"dragonforge/gen/api/card"
+	"dragonforge/gen/api/category"
+	"dragonforge/gen/api/complited"
+	"dragonforge/gen/api/tag"
+	"dragonforge/gen/api/user"
 )
 
 var publicMethods = map[string]struct{}{

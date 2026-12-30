@@ -1,6 +1,8 @@
 # Бинарники (компилируются локально)
 /bin/
 /uploads/
+/scenarios/
+/demo-port/
 *.exe
 *.exe~
 *.dll

@@ -15,20 +15,22 @@ import (
 	healthpb "google.golang.org/grpc/health/grpc_health_v1"
 	"gorm.io/gorm"
 
-	"dfforge/cmd/config"
-	"dfforge/cmd/interceptor"
-	"dfforge/gen/api/attribute"
-	"dfforge/gen/api/auth"
-	"dfforge/gen/api/card"
-	"dfforge/gen/api/category"
-	"dfforge/gen/api/comment"
-	"dfforge/gen/api/complited"
-	"dfforge/gen/api/tag"
-	"dfforge/gen/api/user"
-	authpkg "dfforge/pkg/auth"
-	"dfforge/pkg/repository"
-	"dfforge/pkg/service"
-	"dfforge/pkg/storage"
+	"dragonforge/cmd/config"
+	"dragonforge/cmd/interceptor"
+	"dragonforge/gen/api/attribute"
+	"dragonforge/gen/api/auth"
+	"dragonforge/gen/api/card"
+	"dragonforge/gen/api/category"
+	"dragonforge/gen/api/comment"
+	"dragonforge/gen/api/complited"
+	"dragonforge/gen/api/dialogue"
+	"dragonforge/gen/api/scenario"
+	"dragonforge/gen/api/tag"
+	"dragonforge/gen/api/user"
+	authpkg "dragonforge/pkg/auth"
+	"dragonforge/pkg/repository"
+	"dragonforge/pkg/service"
+	"dragonforge/pkg/storage"
 )
 
 type Server struct {
@@ -63,6 +65,11 @@ func New(cfg config.Config, log *slog.Logger) (*Server, error) {
 		return nil, fmt.Errorf("init storage: %w", err)
 	}
 
+	markdown, err := storage.NewMarkdownStore(cfg.ScenarioDir, cfg.StorageDir)
+	if err != nil {
+		_ = repository.Close(db)
+		return nil, fmt.Errorf("init scenarios: %w", err)
+	}
 	jwtMgr, err := authpkg.NewJWTManager([]byte(cfg.JWTSecret), cfg.AccessTokenTTL)
 	if err != nil {
 		_ = repository.Close(db)
@@ -93,6 +100,8 @@ func New(cfg config.Config, log *slog.Logger) (*Server, error) {
 	}
 	userRepo := repository.NewUserRepository(db)
 	refreshRepo := repository.NewRefreshTokenRepository(db)
+	scenarioRepo := repository.NewScenarioRepository(db, markdown)
+	dialogueRepo := repository.NewDialogueRepository(db)
 	cardRepo := repository.NewCardRepository(db, st)
 	tagRepo := repository.NewTagRepository(db)
 	categoryRepo := repository.NewCategoryRepository(db)
@@ -102,6 +111,8 @@ func New(cfg config.Config, log *slog.Logger) (*Server, error) {
 
 	authSr := service.NewAuthServer(authRepo, userRepo, refreshRepo, jwtMgr)
 	userSr := service.NewUserServer(userRepo)
+	scenarioSr := service.NewScenarioServer(scenarioRepo)
+	dialogueSr := service.NewDialogueServer(dialogueRepo)
 	cardSr := service.NewCardServer(cardRepo)
 	tagSr := service.NewTagServer(tagRepo)
 	categorySr := service.NewCategoryServer(categoryRepo)
@@ -111,6 +122,8 @@ func New(cfg config.Config, log *slog.Logger) (*Server, error) {
 
 	auth.RegisterAuthServiceServer(s, authSr)
 	user.RegisterUserServiceServer(s, userSr)
+	scenario.RegisterScenarioServiceServer(s, scenarioSr)
+	dialogue.RegisterDialogueServiceServer(s, dialogueSr)
 	card.RegisterCardServiceServer(s, cardSr)
 	tag.RegisterTagServiceServer(s, tagSr)
 	category.RegisterCategoryServiceServer(s, categorySr)

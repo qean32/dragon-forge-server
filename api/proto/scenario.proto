@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package scenario;
+option go_package = "dragonforge/gen/api/scenario;scenario";
+
+import "google/protobuf/empty.proto";
+
+service ScenarioService {
+  rpc Create(Details) returns (Scenario);
+  rpc Get(GetRequest) returns (Scenario);
+  rpc GetList(GetListRequest) returns (GetListResponse);
+  rpc Update(UpdateRequest) returns (Scenario);
+  rpc Delete(Version) returns (google.protobuf.Empty);
+  rpc CreateChapter(ChapterRequest) returns (Scenario);
+  rpc GetChapter(ChapterRef) returns (Chapter);
+  rpc UpdateChapter(ChapterRequest) returns (Scenario);
+  rpc DeleteChapter(ChapterRef) returns (Scenario);
+  rpc ReorderChapters(OrderRequest) returns (Scenario);
+  rpc AttachCard(CardRequest) returns (Scenario);
+  rpc DetachCard(CardRequest) returns (Scenario);
+  rpc GetContent(ChapterRef) returns (Content);
+  rpc SaveContent(SaveContentRequest) returns (Scenario);
+}
+
+message Details {
+  string title = 1;
+  string description = 2;
+}
+
+message Scenario {
+  int32 id = 1;
+  int32 revision = 2;
+  Details details = 3;
+  // Ordered by position. GetList returns summaries without chapters.
+  repeated Chapter chapters = 4;
+  int32 chapter_count = 5;
+}
+
+message Chapter {
+  int32 id = 1;
+  string title = 2;
+  int32 position = 3;
+  repeated CardLink cards = 4;
+}
+
+message CardLink {
+  int32 id = 1;
+  string name = 2;
+  string subtitle = 3;
+  string label = 4;
+}
+
+message GetRequest { int32 id = 1; }
+message GetListRequest { int32 skip = 1; int32 take = 2; string search = 3; }
+message GetListResponse { repeated Scenario data = 1; int32 total = 2; }
+
+// A version covers metadata, chapter order, attachments and Markdown.
+message Version { int32 id = 1; int32 revision = 2; }
+message UpdateRequest { Version version = 1; Details details = 2; }
+message ChapterRef { Version version = 1; int32 chapter_id = 2; }
+message ChapterRequest { Version version = 1; int32 chapter_id = 2; string title = 3; }
+message OrderRequest { Version version = 1; repeated int32 chapter_ids = 2; }
+message CardRequest { ChapterRef chapter = 1; int32 card_id = 2; }
+message Content { string markdown = 1; }
+message SaveContentRequest { ChapterRef chapter = 1; string markdown = 2; }

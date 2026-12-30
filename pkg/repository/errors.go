@@ -12,19 +12,14 @@ var (
 	ErrAlreadyExists             = errors.New("already exists")
 	ErrForbidden                 = errors.New("forbidden")
 	ErrUnauthorized              = errors.New("unauthorized")
-	ErrInvalidPagination         = errors.New("invalid pagination")
 	ErrRequired                  = errors.New("required")
 	ErrInvalid                   = errors.New("invalid")
 	ErrComplitedPatternsNotFound = errors.New("complited attribute patterns not found")
 
 	// Card
-	ErrNoAttr                   = errors.New("attributes are required")
 	ErrTagsNotFound             = errors.New("some tags not found")
 	ErrRelatedNotFound          = errors.New("some related cards not found")
 	ErrSelfRelated              = errors.New("card cannot be related to itself")
-	ErrAttributesConvert        = errors.New("failed to convert attributes")
-	ErrRelatedDepthExceeded     = errors.New("related depth exceeded")
-	ErrTotalOverflow            = errors.New("total exceeds int32")
 	ErrFileStorageNotConfigured = errors.New("file storage is not configured")
 
 	// Category / SubCategory
@@ -33,8 +28,6 @@ var (
 
 	// RefreshToken
 	ErrRefreshTokenAlreadyRevoked = errors.New("refresh token already revoked")
-	ErrRefreshTokenRevokeFailed   = errors.New("refresh token revoke failed")
-	ErrRefreshTokenCreateFailed   = errors.New("refresh token create failed")
 )
 
 func Requiredf(field string) error {
@@ -51,10 +44,6 @@ func NotFoundf(format string, args ...any) error {
 
 func AlreadyExistsf(format string, args ...any) error {
 	return fmt.Errorf("%s: %w", fmt.Sprintf(format, args...), ErrAlreadyExists)
-}
-
-func Forbiddenf(format string, args ...any) error {
-	return fmt.Errorf("%s: %w", fmt.Sprintf(format, args...), ErrForbidden)
 }
 
 func Unauthorizedf(format string, args ...any) error {

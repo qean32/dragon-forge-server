@@ -7,12 +7,12 @@
 package card
 
 import (
-	category "dfforge/gen/api/category"
-	comment "dfforge/gen/api/comment"
-	complited "dfforge/gen/api/complited"
-	file "dfforge/gen/api/file"
-	tag "dfforge/gen/api/tag"
-	user "dfforge/gen/api/user"
+	category "dragonforge/gen/api/category"
+	comment "dragonforge/gen/api/comment"
+	complited "dragonforge/gen/api/complited"
+	file "dragonforge/gen/api/file"
+	tag "dragonforge/gen/api/tag"
+	user "dragonforge/gen/api/user"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
@@ -721,6 +721,58 @@ func (x *DeleteRequest) GetId() int32 {
 	return 0
 }
 
+type AddRelationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SourceId      int32                  `protobuf:"varint,1,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
+	TargetId      int32                  `protobuf:"varint,2,opt,name=target_id,json=targetId,proto3" json:"target_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddRelationRequest) Reset() {
+	*x = AddRelationRequest{}
+	mi := &file_card_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddRelationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddRelationRequest) ProtoMessage() {}
+
+func (x *AddRelationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_card_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddRelationRequest.ProtoReflect.Descriptor instead.
+func (*AddRelationRequest) Descriptor() ([]byte, []int) {
+	return file_card_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *AddRelationRequest) GetSourceId() int32 {
+	if x != nil {
+		return x.SourceId
+	}
+	return 0
+}
+
+func (x *AddRelationRequest) GetTargetId() int32 {
+	if x != nil {
+		return x.TargetId
+	}
+	return 0
+}
+
 var File_card_proto protoreflect.FileDescriptor
 
 const file_card_proto_rawDesc = "" +
@@ -822,16 +874,21 @@ const file_card_proto_rawDesc = "" +
 	"\f_descriptionB\b\n" +
 	"\x06_label\"\x1f\n" +
 	"\rDeleteRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x05R\x02id2\xf7\x01\n" +
+	"\x02id\x18\x01 \x01(\x05R\x02id\"N\n" +
+	"\x12AddRelationRequest\x12\x1b\n" +
+	"\tsource_id\x18\x01 \x01(\x05R\bsourceId\x12\x1b\n" +
+	"\ttarget_id\x18\x02 \x01(\x05R\btargetId2\xac\x02\n" +
 	"\vCardService\x12)\n" +
 	"\x06Create\x12\x13.card.CreateRequest\x1a\n" +
 	".card.Card\x12)\n" +
 	"\x06Update\x12\x13.card.UpdateRequest\x1a\n" +
+	".card.Card\x123\n" +
+	"\vAddRelation\x12\x18.card.AddRelationRequest\x1a\n" +
 	".card.Card\x125\n" +
 	"\x06Delete\x12\x13.card.DeleteRequest\x1a\x16.google.protobuf.Empty\x12#\n" +
 	"\x03Get\x12\x10.card.GetRequest\x1a\n" +
 	".card.Card\x126\n" +
-	"\aGetList\x12\x14.card.GetListRequest\x1a\x15.card.GetListResponseB\x1bZ\x19dfforge/gen/api/card;cardb\x06proto3"
+	"\aGetList\x12\x14.card.GetListRequest\x1a\x15.card.GetListResponseB\x1fZ\x1ddragonforge/gen/api/card;cardb\x06proto3"
 
 var (
 	file_card_proto_rawDescOnce sync.Once
@@ -845,7 +902,7 @@ func file_card_proto_rawDescGZIP() []byte {
 	return file_card_proto_rawDescData
 }
 
-var file_card_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_card_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_card_proto_goTypes = []any{
 	(*Card)(nil),                                // 0: card.Card
 	(*CreateRequest)(nil),                       // 1: card.CreateRequest
@@ -854,43 +911,46 @@ var file_card_proto_goTypes = []any{
 	(*GetListResponse)(nil),                     // 4: card.GetListResponse
 	(*UpdateRequest)(nil),                       // 5: card.UpdateRequest
 	(*DeleteRequest)(nil),                       // 6: card.DeleteRequest
-	(*category.Category)(nil),                   // 7: category.Category
-	(*category.SubCategory)(nil),                // 8: category.SubCategory
-	(*user.PublicUser)(nil),                     // 9: user.PublicUser
-	(*tag.Tag)(nil),                             // 10: tag.Tag
-	(*comment.Comment)(nil),                     // 11: comment.Comment
-	(*timestamppb.Timestamp)(nil),               // 12: google.protobuf.Timestamp
-	(*complited.ComplitedAttributePattern)(nil), // 13: complited.ComplitedAttributePattern
-	(*file.FileUpload)(nil),                     // 14: file.FileUpload
-	(*emptypb.Empty)(nil),                       // 15: google.protobuf.Empty
+	(*AddRelationRequest)(nil),                  // 7: card.AddRelationRequest
+	(*category.Category)(nil),                   // 8: category.Category
+	(*category.SubCategory)(nil),                // 9: category.SubCategory
+	(*user.PublicUser)(nil),                     // 10: user.PublicUser
+	(*tag.Tag)(nil),                             // 11: tag.Tag
+	(*comment.Comment)(nil),                     // 12: comment.Comment
+	(*timestamppb.Timestamp)(nil),               // 13: google.protobuf.Timestamp
+	(*complited.ComplitedAttributePattern)(nil), // 14: complited.ComplitedAttributePattern
+	(*file.FileUpload)(nil),                     // 15: file.FileUpload
+	(*emptypb.Empty)(nil),                       // 16: google.protobuf.Empty
 }
 var file_card_proto_depIdxs = []int32{
-	7,  // 0: card.Card.category:type_name -> category.Category
-	8,  // 1: card.Card.sub_category:type_name -> category.SubCategory
-	9,  // 2: card.Card.author:type_name -> user.PublicUser
-	10, // 3: card.Card.tags:type_name -> tag.Tag
+	8,  // 0: card.Card.category:type_name -> category.Category
+	9,  // 1: card.Card.sub_category:type_name -> category.SubCategory
+	10, // 2: card.Card.author:type_name -> user.PublicUser
+	11, // 3: card.Card.tags:type_name -> tag.Tag
 	0,  // 4: card.Card.related:type_name -> card.Card
-	11, // 5: card.Card.comments:type_name -> comment.Comment
-	12, // 6: card.Card.created_at:type_name -> google.protobuf.Timestamp
-	12, // 7: card.Card.updated_at:type_name -> google.protobuf.Timestamp
-	13, // 8: card.Card.complited_attribute_patterns:type_name -> complited.ComplitedAttributePattern
-	14, // 9: card.CreateRequest.label:type_name -> file.FileUpload
-	14, // 10: card.CreateRequest.gallery:type_name -> file.FileUpload
+	12, // 5: card.Card.comments:type_name -> comment.Comment
+	13, // 6: card.Card.created_at:type_name -> google.protobuf.Timestamp
+	13, // 7: card.Card.updated_at:type_name -> google.protobuf.Timestamp
+	14, // 8: card.Card.complited_attribute_patterns:type_name -> complited.ComplitedAttributePattern
+	15, // 9: card.CreateRequest.label:type_name -> file.FileUpload
+	15, // 10: card.CreateRequest.gallery:type_name -> file.FileUpload
 	0,  // 11: card.GetListResponse.data:type_name -> card.Card
-	14, // 12: card.UpdateRequest.label:type_name -> file.FileUpload
-	14, // 13: card.UpdateRequest.gallery:type_name -> file.FileUpload
+	15, // 12: card.UpdateRequest.label:type_name -> file.FileUpload
+	15, // 13: card.UpdateRequest.gallery:type_name -> file.FileUpload
 	1,  // 14: card.CardService.Create:input_type -> card.CreateRequest
 	5,  // 15: card.CardService.Update:input_type -> card.UpdateRequest
-	6,  // 16: card.CardService.Delete:input_type -> card.DeleteRequest
-	2,  // 17: card.CardService.Get:input_type -> card.GetRequest
-	3,  // 18: card.CardService.GetList:input_type -> card.GetListRequest
-	0,  // 19: card.CardService.Create:output_type -> card.Card
-	0,  // 20: card.CardService.Update:output_type -> card.Card
-	15, // 21: card.CardService.Delete:output_type -> google.protobuf.Empty
-	0,  // 22: card.CardService.Get:output_type -> card.Card
-	4,  // 23: card.CardService.GetList:output_type -> card.GetListResponse
-	19, // [19:24] is the sub-list for method output_type
-	14, // [14:19] is the sub-list for method input_type
+	7,  // 16: card.CardService.AddRelation:input_type -> card.AddRelationRequest
+	6,  // 17: card.CardService.Delete:input_type -> card.DeleteRequest
+	2,  // 18: card.CardService.Get:input_type -> card.GetRequest
+	3,  // 19: card.CardService.GetList:input_type -> card.GetListRequest
+	0,  // 20: card.CardService.Create:output_type -> card.Card
+	0,  // 21: card.CardService.Update:output_type -> card.Card
+	0,  // 22: card.CardService.AddRelation:output_type -> card.Card
+	16, // 23: card.CardService.Delete:output_type -> google.protobuf.Empty
+	0,  // 24: card.CardService.Get:output_type -> card.Card
+	4,  // 25: card.CardService.GetList:output_type -> card.GetListResponse
+	20, // [20:26] is the sub-list for method output_type
+	14, // [14:20] is the sub-list for method input_type
 	14, // [14:14] is the sub-list for extension type_name
 	14, // [14:14] is the sub-list for extension extendee
 	0,  // [0:14] is the sub-list for field type_name
@@ -910,7 +970,7 @@ func file_card_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_card_proto_rawDesc), len(file_card_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -2,14 +2,13 @@ package service
 
 import (
 	"context"
-	"errors"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/emptypb"
 
-	category "dfforge/gen/api/category"
-	"dfforge/pkg/repository"
+	category "dragonforge/gen/api/category"
+	"dragonforge/pkg/repository"
 )
 
 type CategoryServer struct {
@@ -28,7 +27,7 @@ func (s *CategoryServer) Create(ctx context.Context, req *category.CreateRequest
 
 	out, err := s.repo.Create(ctx, req)
 	if err != nil {
-		return nil, mapCategoryError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.Internal, "empty category response")
@@ -46,7 +45,7 @@ func (s *CategoryServer) Update(ctx context.Context, req *category.UpdateRequest
 
 	out, err := s.repo.Update(ctx, req)
 	if err != nil {
-		return nil, mapCategoryError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.Internal, "empty category response")
@@ -61,7 +60,7 @@ func (s *CategoryServer) Get(ctx context.Context, req *category.GetRequest) (*ca
 
 	out, err := s.repo.Get(ctx, req)
 	if err != nil {
-		return nil, mapCategoryError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.Internal, "empty category response")
@@ -76,7 +75,7 @@ func (s *CategoryServer) GetList(ctx context.Context, req *category.GetListReque
 
 	out, err := s.repo.GetList(ctx, req)
 	if err != nil {
-		return nil, mapCategoryError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.Internal, "empty categories response")
@@ -91,7 +90,7 @@ func (s *CategoryServer) Delete(ctx context.Context, req *category.DeleteRequest
 
 	out, err := s.repo.Delete(ctx, req)
 	if err != nil {
-		return nil, mapCategoryError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		out = &emptypb.Empty{}
@@ -109,7 +108,7 @@ func (s *CategoryServer) CreateSub(ctx context.Context, req *category.CreateSubR
 
 	out, err := s.repo.CreateSub(ctx, req)
 	if err != nil {
-		return nil, mapCategoryError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.Internal, "empty subcategory response")
@@ -127,7 +126,7 @@ func (s *CategoryServer) UpdateSub(ctx context.Context, req *category.UpdateSubR
 
 	out, err := s.repo.UpdateSub(ctx, req)
 	if err != nil {
-		return nil, mapCategoryError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.Internal, "empty subcategory response")
@@ -142,7 +141,7 @@ func (s *CategoryServer) GetSub(ctx context.Context, req *category.GetSubRequest
 
 	out, err := s.repo.GetSub(ctx, req)
 	if err != nil {
-		return nil, mapCategoryError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.Internal, "empty subcategory response")
@@ -157,53 +156,10 @@ func (s *CategoryServer) DeleteSub(ctx context.Context, req *category.DeleteSubR
 
 	out, err := s.repo.DeleteSub(ctx, req)
 	if err != nil {
-		return nil, mapCategoryError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		out = &emptypb.Empty{}
 	}
 	return out, nil
-}
-
-func mapCategoryError(err error) error {
-	if err == nil {
-		return nil
-	}
-	if st, ok := status.FromError(err); ok && st.Code() != codes.Unknown {
-		return err
-	}
-
-	switch {
-	case errors.Is(err, repository.ErrNotFound):
-		return status.Error(codes.NotFound, err.Error())
-
-	case errors.Is(err, repository.ErrCategoryHasChildren):
-		return status.Error(codes.FailedPrecondition, "category has subcategories")
-
-	case errors.Is(err, repository.ErrSubCategoryInUse):
-		return status.Error(codes.FailedPrecondition, "subcategory is in use")
-
-	case errors.Is(err, repository.ErrAlreadyExists):
-		return status.Error(codes.AlreadyExists, err.Error())
-
-	case errors.Is(err, repository.ErrReqNil),
-		errors.Is(err, repository.ErrRequired),
-		errors.Is(err, repository.ErrInvalid):
-		return status.Error(codes.InvalidArgument, err.Error())
-
-	case errors.Is(err, repository.ErrUnauthorized):
-		return status.Error(codes.Unauthenticated, err.Error())
-
-	case errors.Is(err, repository.ErrForbidden):
-		return status.Error(codes.PermissionDenied, err.Error())
-
-	case errors.Is(err, context.Canceled):
-		return status.Error(codes.Canceled, "request canceled")
-
-	case errors.Is(err, context.DeadlineExceeded):
-		return status.Error(codes.DeadlineExceeded, "deadline exceeded")
-
-	default:
-		return status.Error(codes.Internal, "internal error")
-	}
 }

@@ -11,12 +11,12 @@ import (
 
 	"github.com/golang-jwt/jwt/v5"
 
-	"dfforge/pkg/model"
+	"dragonforge/pkg/model"
 )
 
 const (
 	defaultAccessTokenTTL = 15 * time.Minute
-	jwtIssuer             = "dfforge"
+	jwtIssuer             = "dragonforge"
 	jwtLeeway             = 30 * time.Second
 	minSecretLen          = 32
 	refreshTokenBytes     = 32

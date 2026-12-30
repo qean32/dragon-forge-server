@@ -2,14 +2,13 @@ package service
 
 import (
 	"context"
-	"errors"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/emptypb"
 
-	attribute "dfforge/gen/api/attribute"
-	"dfforge/pkg/repository"
+	attribute "dragonforge/gen/api/attribute"
+	"dragonforge/pkg/repository"
 )
 
 type AttributeServer struct {
@@ -31,7 +30,7 @@ func (s *AttributeServer) Create(ctx context.Context, req *attribute.CreateReque
 
 	out, err := s.repo.Create(ctx, req)
 	if err != nil {
-		return nil, mapAttributeError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.Internal, "empty attribute response")
@@ -46,7 +45,7 @@ func (s *AttributeServer) Get(ctx context.Context, req *attribute.GetRequest) (*
 
 	out, err := s.repo.Get(ctx, req)
 	if err != nil {
-		return nil, mapAttributeError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.NotFound, "attribute not found")
@@ -61,7 +60,7 @@ func (s *AttributeServer) GetList(ctx context.Context, req *attribute.GetListReq
 
 	out, err := s.repo.GetList(ctx, req)
 	if err != nil {
-		return nil, mapAttributeError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.Internal, "empty attributes response")
@@ -76,7 +75,7 @@ func (s *AttributeServer) Update(ctx context.Context, req *attribute.UpdateReque
 
 	out, err := s.repo.Update(ctx, req)
 	if err != nil {
-		return nil, mapAttributeError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.Internal, "empty attribute response")
@@ -91,7 +90,7 @@ func (s *AttributeServer) Delete(ctx context.Context, req *attribute.DeleteReque
 
 	out, err := s.repo.Delete(ctx, req)
 	if err != nil {
-		return nil, mapAttributeError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		out = &emptypb.Empty{}
@@ -106,7 +105,7 @@ func (s *AttributeServer) CreatePattern(ctx context.Context, req *attribute.Crea
 
 	out, err := s.repo.CreatePattern(ctx, req)
 	if err != nil {
-		return nil, mapAttributeError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.Internal, "empty attribute pattern response")
@@ -121,7 +120,7 @@ func (s *AttributeServer) GetPattern(ctx context.Context, req *attribute.GetPatt
 
 	out, err := s.repo.GetPattern(ctx, req)
 	if err != nil {
-		return nil, mapAttributeError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.NotFound, "attribute pattern not found")
@@ -136,7 +135,7 @@ func (s *AttributeServer) GetPatternList(ctx context.Context, req *attribute.Get
 
 	out, err := s.repo.GetPatternList(ctx, req)
 	if err != nil {
-		return nil, mapAttributeError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.Internal, "empty attribute patterns response")
@@ -151,7 +150,7 @@ func (s *AttributeServer) UpdatePattern(ctx context.Context, req *attribute.Upda
 
 	out, err := s.repo.UpdatePattern(ctx, req)
 	if err != nil {
-		return nil, mapAttributeError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.Internal, "empty attribute pattern response")
@@ -166,47 +165,10 @@ func (s *AttributeServer) DeletePattern(ctx context.Context, req *attribute.Dele
 
 	out, err := s.repo.DeletePattern(ctx, req)
 	if err != nil {
-		return nil, mapAttributeError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		out = &emptypb.Empty{}
 	}
 	return out, nil
-}
-
-func mapAttributeError(err error) error {
-	if err == nil {
-		return nil
-	}
-	if st, ok := status.FromError(err); ok && st.Code() != codes.Unknown {
-		return err
-	}
-
-	switch {
-	case errors.Is(err, repository.ErrNotFound):
-		return status.Error(codes.NotFound, err.Error())
-
-	case errors.Is(err, repository.ErrAlreadyExists):
-		return status.Error(codes.AlreadyExists, err.Error())
-
-	case errors.Is(err, repository.ErrReqNil),
-		errors.Is(err, repository.ErrRequired),
-		errors.Is(err, repository.ErrInvalid):
-		return status.Error(codes.InvalidArgument, err.Error())
-
-	case errors.Is(err, repository.ErrUnauthorized):
-		return status.Error(codes.Unauthenticated, err.Error())
-
-	case errors.Is(err, repository.ErrForbidden):
-		return status.Error(codes.PermissionDenied, err.Error())
-
-	case errors.Is(err, context.Canceled):
-		return status.Error(codes.Canceled, "request canceled")
-
-	case errors.Is(err, context.DeadlineExceeded):
-		return status.Error(codes.DeadlineExceeded, "deadline exceeded")
-
-	default:
-		return status.Error(codes.Internal, "internal error")
-	}
 }

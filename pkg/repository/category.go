@@ -7,8 +7,8 @@ import (
 	"google.golang.org/protobuf/types/known/emptypb"
 	"gorm.io/gorm"
 
-	category "dfforge/gen/api/category"
-	"dfforge/pkg/model"
+	category "dragonforge/gen/api/category"
+	"dragonforge/pkg/model"
 )
 
 type CategoryRepository interface {

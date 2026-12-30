@@ -15,6 +15,7 @@ type Config struct {
 	Debug           bool
 	ShutdownTimeout time.Duration
 	MaxPageSize     int
+	ScenarioDir     string
 	StorageDir      string
 	StorageBaseURL  string
 	JWTSecret       string
@@ -80,6 +81,7 @@ func Load() (Config, error) {
 		ShutdownTimeout: shutdownTimeout,
 		MaxPageSize:     maxPageSize,
 		StorageDir:      storageDir,
+		ScenarioDir:     getenvDefault("SCENARIO_DIR", "./scenarios"),
 		StorageBaseURL:  storageBaseURL,
 		JWTSecret:       jwtSecret,
 		AccessTokenTTL:  accessTTL,

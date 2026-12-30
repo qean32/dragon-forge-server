@@ -8,10 +8,10 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	user "dfforge/gen/api/user"
-	authpkg "dfforge/pkg/auth"
-	"dfforge/pkg/model"
-	"dfforge/pkg/repository"
+	user "dragonforge/gen/api/user"
+	authpkg "dragonforge/pkg/auth"
+	"dragonforge/pkg/model"
+	"dragonforge/pkg/repository"
 )
 
 const maxNameLen = 255
@@ -114,26 +114,8 @@ func mapUserError(err error) error {
 
 	case errors.Is(err, repository.ErrAlreadyExists):
 		return status.Error(codes.AlreadyExists, "email already taken")
-
-	case errors.Is(err, repository.ErrRequired),
-		errors.Is(err, repository.ErrReqNil),
-		errors.Is(err, repository.ErrInvalid):
-		return status.Error(codes.InvalidArgument, err.Error())
-
-	case errors.Is(err, repository.ErrUnauthorized):
-		return status.Error(codes.Unauthenticated, err.Error())
-
-	case errors.Is(err, repository.ErrForbidden):
-		return status.Error(codes.PermissionDenied, err.Error())
-
-	case errors.Is(err, context.Canceled):
-		return status.Error(codes.Canceled, "request canceled")
-
-	case errors.Is(err, context.DeadlineExceeded):
-		return status.Error(codes.DeadlineExceeded, "deadline exceeded")
-
 	default:
-		return status.Error(codes.Internal, "internal error")
+		return rpcError(err)
 	}
 }
 

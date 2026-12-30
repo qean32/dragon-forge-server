@@ -2,14 +2,13 @@ package service
 
 import (
 	"context"
-	"errors"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/emptypb"
 
-	complited "dfforge/gen/api/complited"
-	"dfforge/pkg/repository"
+	complited "dragonforge/gen/api/complited"
+	"dragonforge/pkg/repository"
 )
 
 type ComplitedServer struct {
@@ -28,7 +27,7 @@ func (s *ComplitedServer) Create(ctx context.Context, req *complited.CreateReque
 
 	out, err := s.repo.Create(ctx, req)
 	if err != nil {
-		return nil, complitedError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.Internal, "empty complited attribute pattern response")
@@ -43,7 +42,7 @@ func (s *ComplitedServer) Get(ctx context.Context, req *complited.GetRequest) (*
 
 	out, err := s.repo.Get(ctx, req)
 	if err != nil {
-		return nil, complitedError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.NotFound, "complited attribute pattern not found")
@@ -58,7 +57,7 @@ func (s *ComplitedServer) GetList(ctx context.Context, req *complited.GetListReq
 
 	out, err := s.repo.GetList(ctx, req)
 	if err != nil {
-		return nil, complitedError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.Internal, "empty complited attribute patterns response")
@@ -73,7 +72,7 @@ func (s *ComplitedServer) Update(ctx context.Context, req *complited.UpdateReque
 
 	out, err := s.repo.Update(ctx, req)
 	if err != nil {
-		return nil, complitedError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		return nil, status.Error(codes.Internal, "empty complited attribute pattern response")
@@ -88,51 +87,10 @@ func (s *ComplitedServer) Delete(ctx context.Context, req *complited.DeleteReque
 
 	out, err := s.repo.Delete(ctx, req)
 	if err != nil {
-		return nil, complitedError(err)
+		return nil, rpcError(err)
 	}
 	if out == nil {
 		out = &emptypb.Empty{}
 	}
 	return out, nil
-}
-
-func complitedError(err error) error {
-	if err == nil {
-		return nil
-	}
-	if st, ok := status.FromError(err); ok && st.Code() != codes.Unknown {
-		return err
-	}
-
-	switch {
-	case errors.Is(err, repository.ErrReqNil),
-		errors.Is(err, repository.ErrRequired),
-		errors.Is(err, repository.ErrInvalid):
-		return status.Error(codes.InvalidArgument, err.Error())
-
-	case errors.Is(err, repository.ErrNotFound),
-		errors.Is(err, repository.ErrComplitedPatternsNotFound):
-		return status.Error(codes.NotFound, err.Error())
-
-	case errors.Is(err, repository.ErrAlreadyExists):
-		return status.Error(codes.AlreadyExists, err.Error())
-
-	case errors.Is(err, repository.ErrUnauthorized):
-		return status.Error(codes.Unauthenticated, err.Error())
-
-	case errors.Is(err, repository.ErrForbidden):
-		return status.Error(codes.PermissionDenied, err.Error())
-
-	case errors.Is(err, repository.ErrFileStorageNotConfigured):
-		return status.Error(codes.FailedPrecondition, err.Error())
-
-	case errors.Is(err, context.Canceled):
-		return status.Error(codes.Canceled, "request canceled")
-
-	case errors.Is(err, context.DeadlineExceeded):
-		return status.Error(codes.DeadlineExceeded, "deadline exceeded")
-
-	default:
-		return status.Error(codes.Internal, "internal error")
-	}
 }

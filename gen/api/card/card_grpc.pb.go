@@ -20,11 +20,12 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	CardService_Create_FullMethodName  = "/card.CardService/Create"
-	CardService_Update_FullMethodName  = "/card.CardService/Update"
-	CardService_Delete_FullMethodName  = "/card.CardService/Delete"
-	CardService_Get_FullMethodName     = "/card.CardService/Get"
-	CardService_GetList_FullMethodName = "/card.CardService/GetList"
+	CardService_Create_FullMethodName      = "/card.CardService/Create"
+	CardService_Update_FullMethodName      = "/card.CardService/Update"
+	CardService_AddRelation_FullMethodName = "/card.CardService/AddRelation"
+	CardService_Delete_FullMethodName      = "/card.CardService/Delete"
+	CardService_Get_FullMethodName         = "/card.CardService/Get"
+	CardService_GetList_FullMethodName     = "/card.CardService/GetList"
 )
 
 // CardServiceClient is the client API for CardService service.
@@ -33,6 +34,7 @@ const (
 type CardServiceClient interface {
 	Create(ctx context.Context, in *CreateRequest, opts ...grpc.CallOption) (*Card, error)
 	Update(ctx context.Context, in *UpdateRequest, opts ...grpc.CallOption) (*Card, error)
+	AddRelation(ctx context.Context, in *AddRelationRequest, opts ...grpc.CallOption) (*Card, error)
 	Delete(ctx context.Context, in *DeleteRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	Get(ctx context.Context, in *GetRequest, opts ...grpc.CallOption) (*Card, error)
 	GetList(ctx context.Context, in *GetListRequest, opts ...grpc.CallOption) (*GetListResponse, error)
@@ -60,6 +62,16 @@ func (c *cardServiceClient) Update(ctx context.Context, in *UpdateRequest, opts 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Card)
 	err := c.cc.Invoke(ctx, CardService_Update_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cardServiceClient) AddRelation(ctx context.Context, in *AddRelationRequest, opts ...grpc.CallOption) (*Card, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Card)
+	err := c.cc.Invoke(ctx, CardService_AddRelation_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -102,6 +114,7 @@ func (c *cardServiceClient) GetList(ctx context.Context, in *GetListRequest, opt
 type CardServiceServer interface {
 	Create(context.Context, *CreateRequest) (*Card, error)
 	Update(context.Context, *UpdateRequest) (*Card, error)
+	AddRelation(context.Context, *AddRelationRequest) (*Card, error)
 	Delete(context.Context, *DeleteRequest) (*emptypb.Empty, error)
 	Get(context.Context, *GetRequest) (*Card, error)
 	GetList(context.Context, *GetListRequest) (*GetListResponse, error)
@@ -120,6 +133,9 @@ func (UnimplementedCardServiceServer) Create(context.Context, *CreateRequest) (*
 }
 func (UnimplementedCardServiceServer) Update(context.Context, *UpdateRequest) (*Card, error) {
 	return nil, status.Error(codes.Unimplemented, "method Update not implemented")
+}
+func (UnimplementedCardServiceServer) AddRelation(context.Context, *AddRelationRequest) (*Card, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddRelation not implemented")
 }
 func (UnimplementedCardServiceServer) Delete(context.Context, *DeleteRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method Delete not implemented")
@@ -183,6 +199,24 @@ func _CardService_Update_Handler(srv interface{}, ctx context.Context, dec func(
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(CardServiceServer).Update(ctx, req.(*UpdateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CardService_AddRelation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddRelationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CardServiceServer).AddRelation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CardService_AddRelation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CardServiceServer).AddRelation(ctx, req.(*AddRelationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -255,6 +289,10 @@ var CardService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Update",
 			Handler:    _CardService_Update_Handler,
+		},
+		{
+			MethodName: "AddRelation",
+			Handler:    _CardService_AddRelation_Handler,
 		},
 		{
 			MethodName: "Delete",

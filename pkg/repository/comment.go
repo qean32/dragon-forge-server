@@ -8,10 +8,10 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 	"gorm.io/gorm"
 
-	comment "dfforge/gen/api/comment"
-	file "dfforge/gen/api/file"
-	authpkg "dfforge/pkg/auth"
-	"dfforge/pkg/model"
+	comment "dragonforge/gen/api/comment"
+	file "dragonforge/gen/api/file"
+	authpkg "dragonforge/pkg/auth"
+	"dragonforge/pkg/model"
 )
 
 type CommentRepository interface {
@@ -137,7 +137,7 @@ func (r *commentRepository) reload(ctx context.Context, id int) (*comment.Commen
 		}
 		return nil, Wrap(err, "reload comment %d", id)
 	}
-	return commentToProto(&m)
+	return commentToProto(&m), nil
 }
 
 func (r *commentRepository) saveFiles(ctx context.Context, files []*file.FileUpload) ([]string, error) {
@@ -173,9 +173,9 @@ func (r *commentRepository) cleanupFiles(ctx context.Context, files []string) {
 	}
 }
 
-func commentToProto(m *model.Comment) (*comment.Comment, error) {
+func commentToProto(m *model.Comment) *comment.Comment {
 	if m == nil {
-		return nil, nil
+		return nil
 	}
 	out := &comment.Comment{
 		Id:       int32(m.Id),
@@ -193,5 +193,5 @@ func commentToProto(m *model.Comment) (*comment.Comment, error) {
 	if m.Author != nil {
 		out.Author = userToPublicProto(m.Author)
 	}
-	return out, nil
+	return out
 }

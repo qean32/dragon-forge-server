@@ -8,7 +8,7 @@ import (
 	"syscall"
 	"time"
 
-	"dfforge/cmd/config"
+	"dragonforge/cmd/config"
 )
 
 func main() {

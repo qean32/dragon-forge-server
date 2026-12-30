@@ -7,7 +7,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"dfforge/pkg/model"
+	"dragonforge/pkg/model"
 )
 
 type AuthRepository interface {
